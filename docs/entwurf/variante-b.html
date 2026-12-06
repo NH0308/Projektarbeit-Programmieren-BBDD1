@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireframe Variante B - Geführter Ablauf</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #f5f7fa; color: #17212b; }
+    header, main, footer { max-width: 980px; margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; }
+    nav a { margin-left: 16px; color: #17212b; text-decoration: none; }
+    main { padding: 16px 24px 32px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    .step { padding: 10px; text-align: center; border: 1px solid #bdc7d0; border-radius: 20px; background: white; }
+    .current { background: #17212b; color: white; }
+    .workspace { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    section { background: white; border: 1px solid #bdc7d0; border-radius: 8px; padding: 22px; }
+    h1, h2 { margin-top: 0; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-weight: bold; }
+    input, select { box-sizing: border-box; width: 100%; margin-top: 5px; padding: 9px; border: 1px solid #8d99a5; border-radius: 4px; }
+    .drawing { height: 260px; display: grid; place-items: center; border: 1px dashed #8793a0; background: #fafbfc; }
+    .outline { position: relative; width: 230px; height: 150px; border: 3px solid #365b78; }
+    .outline::before { content: "Rechteck 1"; position: absolute; left: 10px; top: 10px; }
+    .outline::after { content: "Kreis-Aussparung"; position: absolute; width: 74px; height: 74px; border: 3px dashed #a11d33; border-radius: 50%; right: 18px; bottom: 14px; display: grid; place-items: center; text-align: center; }
+    .actions { display: flex; gap: 10px; margin-top: 16px; }
+    button { flex: 1; padding: 11px; border: 1px solid #1f6fb2; border-radius: 4px; background: white; color: #1f6fb2; }
+    .primary { background: #1f6fb2; color: white; }
+    .hint { margin-top: 16px; padding: 12px; background: #eef3f7; border-radius: 5px; }
+    footer { padding: 12px 24px 24px; color: #576575; }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } .workspace { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>TM Rechen- und Lerntool</strong>
+    <nav><a href="#">Themenübersicht</a><a href="#">Zurück</a></nav>
+  </header>
+  <main>
+    <div class="steps" aria-label="Bearbeitungsschritte">
+      <div class="step current">1. System wählen</div>
+      <div class="step">2. Teilflächen eingeben</div>
+      <div class="step">3. Prüfen</div>
+      <div class="step">4. Ergebnis lernen</div>
+    </div>
+    <h1>Schwerpunkt zusammengesetzter Flächen</h1>
+    <div class="workspace">
+      <section>
+        <h2>Teilfläche 1</h2>
+        <div class="form-grid">
+          <label>Form
+            <select><option>Rechteck</option><option>Dreieck</option><option>Kreis</option></select>
+          </label>
+          <label>Art
+            <select><option>Positive Fläche</option><option>Aussparung</option></select>
+          </label>
+          <label>Breite b [cm]<input value="12,0"></label>
+          <label>Höhe h [cm]<input value="8,0"></label>
+          <label>x-Lage [cm]<input value="6,0"></label>
+          <label>y-Lage [cm]<input value="4,0"></label>
+        </div>
+        <div class="hint"><strong>Eingabehilfe:</strong> Die y-Lage wird vom gewählten Ursprung aus gemessen.</div>
+        <div class="actions">
+          <button>Teilfläche löschen</button>
+          <button>Weitere Teilfläche</button>
+          <button class="primary">Weiter zu Prüfung</button>
+        </div>
+      </section>
+      <section>
+        <h2>Systemvorschau</h2>
+        <div class="drawing"><div class="outline"></div></div>
+        <p>Änderungen in der Eingabe aktualisieren die Vorschau.</p>
+        <strong>Status:</strong> Eingaben vollständig
+      </section>
+    </div>
+  </main>
+  <footer>Variante B - geführter Mehrschritt-Ablauf mit Eingabehilfe und Systemvorschau.</footer>
+</body>
+</html>

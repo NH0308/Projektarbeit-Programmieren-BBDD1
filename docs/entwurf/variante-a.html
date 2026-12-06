@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireframe Variante A - Arbeitsflachenansicht</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #f3f5f7; color: #17212b; }
+    header, main, footer { max-width: 1100px; margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; }
+    nav a { margin-left: 18px; color: #17212b; text-decoration: none; }
+    main { display: grid; grid-template-columns: 220px 1fr 320px; gap: 16px; padding: 16px 24px 32px; }
+    aside, section, .panel { background: white; border: 1px solid #b8c2cc; border-radius: 8px; }
+    aside, section { padding: 18px; }
+    h1, h2, h3 { margin-top: 0; }
+    .topic { padding: 10px; border: 1px solid #cfd6dc; border-radius: 5px; margin-bottom: 8px; }
+    .active { border-left: 5px solid #1f6fb2; background: #edf5fb; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select { box-sizing: border-box; width: 100%; padding: 9px; margin-top: 5px; border: 1px solid #8d99a5; border-radius: 4px; }
+    button { width: 100%; margin-top: 14px; padding: 10px; border: 0; border-radius: 4px; background: #1f6fb2; color: white; }
+    .secondary { background: #e7edf2; color: #17212b; }
+    .drawing { height: 210px; display: grid; place-items: center; border: 1px dashed #8793a0; background: #f8fafb; }
+    .shape { position: relative; width: 170px; height: 110px; border: 3px solid #365b78; background: #dbeaf5; }
+    .shape::before { content: "A1"; position: absolute; left: 8px; top: 8px; }
+    .shape::after { content: "xS"; position: absolute; right: -38px; bottom: -24px; color: #a11d33; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #cfd6dc; padding: 7px; text-align: left; }
+    .result { margin-top: 14px; padding: 12px; background: #edf5fb; border-left: 5px solid #1f6fb2; }
+    footer { padding: 12px 24px 24px; color: #576575; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>TM Rechen- und Lerntool</strong>
+    <nav><a href="#">Themen</a><a href="#">Hilfe</a></nav>
+  </header>
+  <main>
+    <aside>
+      <h2>Themen</h2>
+      <div class="topic">1 - Kraftesystem</div>
+      <div class="topic">2 - Auflagerreaktionen</div>
+      <div class="topic active">6 - Schwerpunkt</div>
+      <div class="topic">Zur Themenübersicht</div>
+    </aside>
+    <section>
+      <h1>Schwerpunkt zusammengesetzter Flächen</h1>
+      <h2>Eingabe</h2>
+      <label>Teilfläche 1
+        <select><option>Rechteck</option></select>
+      </label>
+      <label>Breite b [cm]<input value="12,0"></label>
+      <label>Höhe h [cm]<input value="8,0"></label>
+      <label>x-Lage [cm]<input value="6,0"></label>
+      <label>y-Lage [cm]<input value="4,0"></label>
+      <button>Teilfläche hinzufügen</button>
+      <button class="secondary">Aussparung hinzufügen</button>
+      <h3>Teilflächentabelle</h3>
+      <table>
+        <thead><tr><th>Nr.</th><th>Form</th><th>A [cm²]</th><th>x [cm]</th><th>y [cm]</th></tr></thead>
+        <tbody><tr><td>1</td><td>Rechteck</td><td>96</td><td>6</td><td>4</td></tr></tbody>
+      </table>
+      <button>Schwerpunkt berechnen</button>
+    </section>
+    <aside>
+      <h2>Ergebnis</h2>
+      <div class="drawing"><div class="shape"></div></div>
+      <div class="result"><strong>xS = 6,0 cm</strong><br><strong>yS = 4,0 cm</strong></div>
+      <h3>Rechenweg</h3>
+      <ol>
+        <li>A = Summe der Teilflächen</li>
+        <li>xS = Summe(Ai · xi) / A</li>
+        <li>Einsetzen und Ergebnis runden</li>
+      </ol>
+      <button class="secondary">Lösungsweg anzeigen</button>
+      <button class="secondary">Übungsaufgabe</button>
+    </aside>
+  </main>
+  <footer>Variante A - Arbeitsflächenansicht mit Eingabe, Tabelle und Ergebnis nebeneinander.</footer>
+</body>
+</html>

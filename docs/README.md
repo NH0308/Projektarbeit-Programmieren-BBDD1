@@ -15,3 +15,9 @@ erstellt:
 Als Abgabe wird die Dokumentation als PDF abgelegt. Deckblatt, Inhaltsverzeichnis und
 Anlagen werden entsprechend der Aufgabenstellung außerhalb des 8-bis-10-Seiten-Hauptumfangs
 gezählt.
+
+## Entwurf
+
+Die beiden Wireframe-Varianten und die begründete Entscheidung liegen im Ordner
+`docs/entwurf/`. Die Übersicht kann durch Öffnen von `docs/entwurf/index.html` im Browser
+angesehen werden.
