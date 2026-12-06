@@ -21,3 +21,14 @@ gezählt.
 Die beiden Wireframe-Varianten und die begründete Entscheidung liegen im Ordner
 `docs/entwurf/`. Die Übersicht kann durch Öffnen von `docs/entwurf/index.html` im Browser
 angesehen werden.
+
+## Fachliche Grundlage für Thema 6
+
+Für die Schwerpunktberechnung werden Teilflächen mit bekannten Einzelschwerpunkten
+verwendet. Die Gesamtfläche und die statischen Momente werden nach
+`A = Summe(Ai)`, `xS = Summe(Ai * xi) / A` und `yS = Summe(Ai * yi) / A` berechnet.
+Aussparungen werden als negative Teilflächen angesetzt.
+
+Die verwendeten Formeln entsprechen Kapitel 4 „Der Schwerpunkt“ der
+vorlesungsbegleitenden Unterlagen von Prof. Dr.-Ing. Michael Volz, Stand 21.11.2026,
+insbesondere den Seiten zu Flächenschwerpunkt und zusammengesetzten Flächen.
