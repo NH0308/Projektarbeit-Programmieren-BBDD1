@@ -30,5 +30,5 @@ verwendet. Die Gesamtfläche und die statischen Momente werden nach
 Aussparungen werden als negative Teilflächen angesetzt.
 
 Die verwendeten Formeln entsprechen Kapitel 4 „Der Schwerpunkt“ der
-vorlesungsbegleitenden Unterlagen von Prof. Dr.-Ing. Michael Volz, Stand 21.11.2026,
+vorlesungsbegleitenden Unterlagen, Stand 21.11.2026,
 insbesondere den Seiten zu Flächenschwerpunkt und zusammengesetzten Flächen.

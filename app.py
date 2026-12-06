@@ -80,6 +80,7 @@ SCHWERPUNKT_TEMPLATE = """<!doctype html>
     button { padding: 9px 12px; border: 1px solid #1f6fb2; border-radius: 4px; background: white; color: #1f6fb2; }
     .primary { background: #1f6fb2; color: white; }
     .grafik { height: 260px; border: 1px dashed #8793a0; background: #fafbfc; display: grid; place-items: center; }
+    .grafik svg { max-width: 100%; height: 250px; }
     .ergebnis { margin: 14px 0; padding: 12px; border-left: 5px solid #1f6fb2; background: #edf5fb; }
     .fehler { padding: 12px; border-left: 5px solid #a11d33; background: #fff1f3; }
     .hinweis { color: #576575; }
@@ -150,20 +151,28 @@ SCHWERPUNKT_TEMPLATE = """<!doctype html>
       <h2>Ergebnis und Grafik</h2>
       <div class="grafik">
         {% if ergebnis %}
-        <svg width="320" height="230" viewBox="-20 -20 320 230" role="img" aria-label="Skizze der Gesamtfläche und ihres Schwerpunkts">
+        <svg width="400" height="260" viewBox="0 0 400 260" role="img" aria-label="Skalierte Skizze der Gesamtfläche und ihres Schwerpunkts">
+          <rect x="30" y="30" width="340" height="200" fill="#ffffff" stroke="#b8c2cc"/>
           {% for item in grafik_teile %}
             {% if item.form == 'rechteck' %}
-              <rect x="{{ item.x }}" y="{{ item.y }}" width="{{ item.b }}" height="{{ item.h }}" fill="{% if item.art == 'aussparung' %}#fff1f3{% else %}#dbeaf5{% endif %}" stroke="{% if item.art == 'aussparung' %}#a11d33{% else %}#365b78{% endif %}" stroke-width="2" {% if item.art == 'aussparung' %}stroke-dasharray="6,4"{% endif %}/>
+              <rect x="{{ item.px }}" y="{{ item.py }}" width="{{ item.b_px }}" height="{{ item.h_px }}" fill="{% if item.art == 'aussparung' %}#fff1f3{% else %}#dbeaf5{% endif %}" stroke="{% if item.art == 'aussparung' %}#a11d33{% else %}#365b78{% endif %}" stroke-width="2" {% if item.art == 'aussparung' %}stroke-dasharray="6,4"{% endif %}/>
             {% elif item.form == 'dreieck' %}
-              <polygon points="{{ item.x }},{{ item.y }} {{ item.x + item.b }},{{ item.y }} {{ item.x }},{{ item.y + item.h }}" fill="{% if item.art == 'aussparung' %}#fff1f3{% else %}#dbeaf5{% endif %}" stroke="{% if item.art == 'aussparung' %}#a11d33{% else %}#365b78{% endif %}" stroke-width="2"/>
+              <polygon points="{{ item.p1x }},{{ item.p1y }} {{ item.p2x }},{{ item.p2y }} {{ item.p3x }},{{ item.p3y }}" fill="{% if item.art == 'aussparung' %}#fff1f3{% else %}#dbeaf5{% endif %}" stroke="{% if item.art == 'aussparung' %}#a11d33{% else %}#365b78{% endif %}" stroke-width="2" {% if item.art == 'aussparung' %}stroke-dasharray="6,4"{% endif %}/>
             {% elif item.form == 'kreis' %}
-              <circle cx="{{ item.x }}" cy="{{ item.y }}" r="{{ item.r }}" fill="{% if item.art == 'aussparung' %}#fff1f3{% else %}#dbeaf5{% endif %}" stroke="{% if item.art == 'aussparung' %}#a11d33{% else %}#365b78{% endif %}" stroke-width="2" {% if item.art == 'aussparung' %}stroke-dasharray="6,4"{% endif %}/>
+              <circle cx="{{ item.cx_px }}" cy="{{ item.cy_px }}" r="{{ item.r_px }}" fill="{% if item.art == 'aussparung' %}#fff1f3{% else %}#dbeaf5{% endif %}" stroke="{% if item.art == 'aussparung' %}#a11d33{% else %}#365b78{% endif %}" stroke-width="2" {% if item.art == 'aussparung' %}stroke-dasharray="6,4"{% endif %}/>
             {% endif %}
           {% endfor %}
-          <circle cx="{{ grafik_sx }}" cy="{{ grafik_sy }}" r="5" fill="#a11d33"/>
-          <line x1="{{ grafik_sx - 8 }}" y1="{{ grafik_sy }}" x2="{{ grafik_sx + 8 }}" y2="{{ grafik_sy }}" stroke="#a11d33"/>
-          <line x1="{{ grafik_sx }}" y1="{{ grafik_sy - 8 }}" x2="{{ grafik_sx }}" y2="{{ grafik_sy + 8 }}" stroke="#a11d33"/>
-          <text x="{{ grafik_sx + 8 }}" y="{{ grafik_sy - 8 }}">S</text>
+          {% if grafik_xachse is not none %}
+          <line x1="30" y1="{{ grafik_xachse }}" x2="370" y2="{{ grafik_xachse }}" stroke="#8793a0" stroke-width="1"/>
+          {% endif %}
+          {% if grafik_yachse is not none %}
+          <line x1="{{ grafik_yachse }}" y1="30" x2="{{ grafik_yachse }}" y2="230" stroke="#8793a0" stroke-width="1"/>
+          {% endif %}
+          <circle cx="{{ grafik_sx }}" cy="{{ grafik_sy }}" r="6" fill="#a11d33"/>
+          <line x1="{{ grafik_sx - 10 }}" y1="{{ grafik_sy }}" x2="{{ grafik_sx + 10 }}" y2="{{ grafik_sy }}" stroke="#a11d33" stroke-width="2"/>
+          <line x1="{{ grafik_sx }}" y1="{{ grafik_sy - 10 }}" x2="{{ grafik_sx }}" y2="{{ grafik_sy + 10 }}" stroke="#a11d33" stroke-width="2"/>
+          <text x="{{ grafik_sx + 9 }}" y="{{ grafik_sy - 9 }}" fill="#a11d33" font-weight="bold">S</text>
+          <text x="30" y="251" fill="#576575">{{ grafik_massstab }}</text>
         </svg>
         {% else %}
         <p class="hinweis">Die Grafik erscheint nach der Berechnung.</p>
@@ -214,6 +223,9 @@ def schwerpunktseite():
     grafik_teile = []
     grafik_sx = 0
     grafik_sy = 0
+    grafik_xachse = None
+    grafik_yachse = None
+    grafik_massstab = ""
 
     if request.method == "POST":
         aktion = request.form.get("aktion")
@@ -259,17 +271,60 @@ def schwerpunktseite():
                     ergebnis = ermittle_ergebnis_bd1(teilflaechen)
                     rechenweg = ermittle_rechenweg_bd1(teilflaechen)
                     grafik_teile = []
+                    punkte = []
                     for teil in teilflaechen:
-                        grafik_teile.append({
-                            **teil,
-                            "b": float(str(teil["b"]).replace(",", ".")),
-                            "h": float(str(teil["h"]).replace(",", ".")),
-                            "r": float(str(teil["r"]).replace(",", ".")),
-                            "x": float(str(teil["x"]).replace(",", ".")),
-                            "y": float(str(teil["y"]).replace(",", ".")),
-                        })
-                    grafik_sx = ergebnis["schwerpunkt_x"]
-                    grafik_sy = ergebnis["schwerpunkt_y"]
+                        form = teil["form"]
+                        x = float(str(teil["x"]).replace(",", "."))
+                        y = float(str(teil["y"]).replace(",", "."))
+                        b = float(str(teil["b"]).replace(",", ".")) if form != "kreis" else 0.0
+                        h = float(str(teil["h"]).replace(",", ".")) if form != "kreis" else 0.0
+                        r = float(str(teil["r"]).replace(",", ".")) if form == "kreis" else 0.0
+                        if form == "rechteck":
+                            punkte.extend([(x, y), (x + b, y), (x, y + h), (x + b, y + h)])
+                        elif form == "dreieck":
+                            punkte.extend([(x, y), (x + b, y), (x, y + h)])
+                        elif form == "kreis":
+                            punkte.extend([(x, y), (x + 2 * r, y), (x, y + 2 * r), (x + 2 * r, y + 2 * r)])
+                        grafik_teile.append({**teil, "x": x, "y": y, "b": b, "h": h, "r": r})
+
+                    punkte.append((ergebnis["schwerpunkt_x"], ergebnis["schwerpunkt_y"]))
+                    x_min = min(p[0] for p in punkte)
+                    x_max = max(p[0] for p in punkte)
+                    y_min = min(p[1] for p in punkte)
+                    y_max = max(p[1] for p in punkte)
+                    x_span = max(x_max - x_min, 1.0)
+                    y_span = max(y_max - y_min, 1.0)
+                    scale = min(330.0 / x_span, 190.0 / y_span)
+
+                    def px(x):
+                        return 35.0 + (x - x_min) * scale
+
+                    def py(y):
+                        return 225.0 - (y - y_min) * scale
+
+                    for item in grafik_teile:
+                        if item["form"] == "rechteck":
+                            item["px"] = px(item["x"])
+                            item["py"] = py(item["y"] + item["h"])
+                            item["b_px"] = item["b"] * scale
+                            item["h_px"] = item["h"] * scale
+                        elif item["form"] == "dreieck":
+                            item["p1x"] = px(item["x"])
+                            item["p1y"] = py(item["y"])
+                            item["p2x"] = px(item["x"] + item["b"])
+                            item["p2y"] = py(item["y"])
+                            item["p3x"] = px(item["x"])
+                            item["p3y"] = py(item["y"] + item["h"])
+                        elif item["form"] == "kreis":
+                            item["cx_px"] = px(item["x"] + item["r"])
+                            item["cy_px"] = py(item["y"] + item["r"])
+                            item["r_px"] = item["r"] * scale
+
+                    grafik_sx = px(ergebnis["schwerpunkt_x"])
+                    grafik_sy = py(ergebnis["schwerpunkt_y"])
+                    grafik_xachse = py(0) if y_min <= 0 <= y_max else None
+                    grafik_yachse = px(0) if x_min <= 0 <= x_max else None
+                    grafik_massstab = f"Automatische Skalierung: 1 cm = {scale:.2f} Grafik-Einheiten"
                 except (ValueError, KeyError) as exc:
                     fehler = str(exc)
 
@@ -286,6 +341,9 @@ def schwerpunktseite():
         grafik_teile=grafik_teile,
         grafik_sx=grafik_sx,
         grafik_sy=grafik_sy,
+        grafik_xachse=grafik_xachse,
+        grafik_yachse=grafik_yachse,
+        grafik_massstab=grafik_massstab,
     )
 
 

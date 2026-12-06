@@ -4,8 +4,8 @@ import random
 
 
 QUELLENANGABE = (
-    "Prof. Dr.-Ing. Michael Volz, Technische Mechanik 1 - Kapitel 4: Der Schwerpunkt, "
-    "vorlesungsbegleitende Unterlagen, THWS, Seiten 7 und 10, Stand 21.11.2026."
+    "Vorlesungsbegleitende Unterlagen, Kapitel 4: Der Schwerpunkt, "
+    "Seiten 7 und 10, Stand 21.11.2026."
 )
 
 
