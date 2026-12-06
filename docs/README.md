@@ -26,7 +26,7 @@ angesehen werden.
 
 Für die Schwerpunktberechnung werden Teilflächen mit bekannten Einzelschwerpunkten
 verwendet. Die Gesamtfläche und die statischen Momente werden nach
-`A = Summe(Ai)`, `xS = Summe(Ai * xi) / A` und `yS = Summe(Ai * yi) / A` berechnet.
+`A = Σ Aᵢ`, `xₛ = Σ xₛᵢ · Aᵢ / Σ Aᵢ` und `yₛ = Σ yₛᵢ · Aᵢ / Σ Aᵢ` berechnet.
 Aussparungen werden als negative Teilflächen angesetzt.
 
 Die verwendeten Formeln entsprechen Kapitel 4 „Der Schwerpunkt“ der

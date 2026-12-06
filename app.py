@@ -136,7 +136,7 @@ SCHWERPUNKT_TEMPLATE = """<!doctype html>
       {% if ergebnis %}
       <h2>Teilflächentabelle</h2>
       <table>
-        <thead><tr><th>Nr.</th><th>Teilfläche</th><th>A [cm²]</th><th>x [cm]</th><th>y [cm]</th></tr></thead>
+        <thead><tr><th>Nr.</th><th>Teilfläche</th><th>Aᵢ [cm²]</th><th>xₛᵢ [cm]</th><th>yₛᵢ [cm]</th></tr></thead>
         <tbody>
         {% for item in ergebnis.teilflaechen %}
           <tr><td>{{ loop.index }}</td><td>{{ item.beschreibung }}</td><td>{{ "%.3f"|format(item.flaeche) }}</td><td>{{ "%.3f"|format(item.x) }}</td><td>{{ "%.3f"|format(item.y) }}</td></tr>
@@ -173,8 +173,8 @@ SCHWERPUNKT_TEMPLATE = """<!doctype html>
       {% if ergebnis %}
       <div class="ergebnis">
         <strong>A = {{ "%.3f"|format(ergebnis.gesamtflaeche) }} cm²</strong><br>
-        <strong>xS = {{ "%.3f"|format(ergebnis.schwerpunkt_x) }} cm</strong><br>
-        <strong>yS = {{ "%.3f"|format(ergebnis.schwerpunkt_y) }} cm</strong>
+        <strong>xₛ = {{ "%.3f"|format(ergebnis.schwerpunkt_x) }} cm</strong><br>
+        <strong>yₛ = {{ "%.3f"|format(ergebnis.schwerpunkt_y) }} cm</strong>
       </div>
       <h3>Rechenweg</h3>
       <pre>{% for zeile in rechenweg %}{{ zeile }}
@@ -188,8 +188,8 @@ SCHWERPUNKT_TEMPLATE = """<!doctype html>
       <form method="post">
         <input type="hidden" name="loesung_x" value="{{ uebung.loesung_x }}">
         <input type="hidden" name="loesung_y" value="{{ uebung.loesung_y }}">
-        <label>xS [cm]<input name="eingabe_x" value="{{ eingabe_x }}"></label>
-        <label>yS [cm]<input name="eingabe_y" value="{{ eingabe_y }}"></label>
+        <label>xₛ [cm]<input name="eingabe_x" value="{{ eingabe_x }}"></label>
+        <label>yₛ [cm]<input name="eingabe_y" value="{{ eingabe_y }}"></label>
         <div class="actions"><button type="submit" name="aktion" value="pruefen" class="primary">Antwort prüfen</button></div>
       </form>
       {% if uebungsmeldung %}<p>{{ uebungsmeldung }}</p>{% endif %}
@@ -233,9 +233,9 @@ def schwerpunktseite():
                 if abs(x - sx) <= 0.01 and abs(y - sy) <= 0.01:
                     uebungsmeldung = "Richtig. Die Koordinaten liegen innerhalb der Toleranz."
                 else:
-                    uebungsmeldung = f"Leider falsch. Richtige Lösung: xS = {sx:.3f} cm, yS = {sy:.3f} cm."
+                    uebungsmeldung = f"Leider falsch. Richtige Lösung: xₛ = {sx:.3f} cm, yₛ = {sy:.3f} cm."
             except (TypeError, ValueError):
-                uebungsmeldung = "Bitte geben Sie für xS und yS jeweils eine Zahl ein."
+                uebungsmeldung = "Bitte geben Sie für xₛ und yₛ jeweils eine Zahl ein."
         else:
             anzahl = int(request.form.get("anzahl", "1"))
             teilflaechen = []

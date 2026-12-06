@@ -23,7 +23,7 @@
     .drawing { height: 210px; display: grid; place-items: center; border: 1px dashed #8793a0; background: #f8fafb; }
     .shape { position: relative; width: 170px; height: 110px; border: 3px solid #365b78; background: #dbeaf5; }
     .shape::before { content: "A1"; position: absolute; left: 8px; top: 8px; }
-    .shape::after { content: "xS"; position: absolute; right: -38px; bottom: -24px; color: #a11d33; font-weight: bold; }
+    .shape::after { content: "xₛ"; position: absolute; right: -38px; bottom: -24px; color: #a11d33; font-weight: bold; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; }
     th, td { border: 1px solid #cfd6dc; padding: 7px; text-align: left; }
     .result { margin-top: 14px; padding: 12px; background: #edf5fb; border-left: 5px solid #1f6fb2; }
@@ -66,11 +66,11 @@
     <aside>
       <h2>Ergebnis</h2>
       <div class="drawing"><div class="shape"></div></div>
-      <div class="result"><strong>xS = 6,0 cm</strong><br><strong>yS = 4,0 cm</strong></div>
+      <div class="result"><strong>xₛ = 6,0 cm</strong><br><strong>yₛ = 4,0 cm</strong></div>
       <h3>Rechenweg</h3>
       <ol>
         <li>A = Summe der Teilflächen</li>
-        <li>xS = Summe(Ai · xi) / A</li>
+        <li>xₛ = Σ xₛᵢ · Aᵢ / Σ Aᵢ</li>
         <li>Einsetzen und Ergebnis runden</li>
       </ol>
       <button class="secondary">Lösungsweg anzeigen</button>

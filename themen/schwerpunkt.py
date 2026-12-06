@@ -104,30 +104,30 @@ def ermittle_rechenweg_bd1(teilflaechen):
 
     ergebnis = ermittle_ergebnis_bd1(teilflaechen)
     zeilen = [
-        "Gleichungen aus den vorlesungsbegleitenden Unterlagen:",
-        "A = Summe(Ai),  xS = Summe(Ai · xi) / A,  yS = Summe(Ai · yi) / A.",
+        "Gleichungen:",
+        "A = Σ Aᵢ,  xₛ = Σ xₛᵢ · Aᵢ / Σ Aᵢ,  yₛ = Σ yₛᵢ · Aᵢ / Σ Aᵢ.",
         "",
     ]
 
     for nr, item in enumerate(ergebnis["teilflaechen"], start=1):
         vorzeichen = "-" if item["art"] == "aussparung" else "+"
         zeilen.append(
-            f"Teilfläche {nr}: {item['beschreibung']}; {vorzeichen}A{nr} = "
+            f"Teilfläche {nr}: {item['beschreibung']}; {vorzeichen}Aᵢ = "
             f"{item['flaeche']:.6g} cm²"
         )
         zeilen.append(
-            f"  Schwerpunkt: x{nr} = {item['x']:.6g} cm, "
-            f"y{nr} = {item['y']:.6g} cm"
+            f"  Schwerpunkt: xₛᵢ = {item['x']:.6g} cm, "
+            f"yₛᵢ = {item['y']:.6g} cm"
         )
 
     zeilen.extend([
         "",
         f"Gesamtfläche: A = {ergebnis['gesamtflaeche']:.6g} cm².",
-        f"1. Moment: Summe(Ai · xi) = {ergebnis['moment_x']:.6g} cm³.",
-        f"xS = {ergebnis['moment_x']:.6g} / {ergebnis['gesamtflaeche']:.6g} "
+        f"1. Moment: Σ xₛᵢ · Aᵢ = {ergebnis['moment_x']:.6g} cm³.",
+        f"xₛ = {ergebnis['moment_x']:.6g} / {ergebnis['gesamtflaeche']:.6g} "
         f"= {ergebnis['schwerpunkt_x']:.6g} cm.",
-        f"2. Moment: Summe(Ai · yi) = {ergebnis['moment_y']:.6g} cm³.",
-        f"yS = {ergebnis['moment_y']:.6g} / {ergebnis['gesamtflaeche']:.6g} "
+        f"2. Moment: Σ yₛᵢ · Aᵢ = {ergebnis['moment_y']:.6g} cm³.",
+        f"yₛ = {ergebnis['moment_y']:.6g} / {ergebnis['gesamtflaeche']:.6g} "
         f"= {ergebnis['schwerpunkt_y']:.6g} cm.",
         "",
         f"Quelle: {QUELLENANGABE}",
