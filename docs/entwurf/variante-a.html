@@ -3,30 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wireframe Variante A - Arbeitsflachenansicht</title>
+  <title>Wireframe Variante A - Arbeitsflächenansicht</title>
   <style>
     :root { color-scheme: light; font-family: Arial, sans-serif; }
     body { margin: 0; background: #f3f5f7; color: #17212b; }
     header, main, footer { max-width: 1100px; margin: auto; }
     header { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; }
     nav a { margin-left: 18px; color: #17212b; text-decoration: none; }
-    main { display: grid; grid-template-columns: 220px 1fr 320px; gap: 16px; padding: 16px 24px 32px; }
-    aside, section, .panel { background: white; border: 1px solid #b8c2cc; border-radius: 8px; }
-    aside, section { padding: 18px; }
+    main { display: grid; grid-template-columns: 220px 1fr 320px; gap: 16px; padding: 16px 24px 32px; align-items: start; }
+    aside, section { background: white; border: 1px solid #b8c2cc; border-radius: 8px; padding: 18px; }
     h1, h2, h3 { margin-top: 0; }
     .topic { padding: 10px; border: 1px solid #cfd6dc; border-radius: 5px; margin-bottom: 8px; }
     .active { border-left: 5px solid #1f6fb2; background: #edf5fb; }
-    label { display: block; margin-top: 12px; font-weight: bold; }
-    input, select { box-sizing: border-box; width: 100%; padding: 9px; margin-top: 5px; border: 1px solid #8d99a5; border-radius: 4px; }
-    button { width: 100%; margin-top: 14px; padding: 10px; border: 0; border-radius: 4px; background: #1f6fb2; color: white; }
+    label.feld { display: block; margin-top: 12px; font-weight: bold; }
+    input[type=text], select { box-sizing: border-box; width: 100%; padding: 9px; margin-top: 5px; border: 1px solid #8d99a5; border-radius: 4px; }
+    .button { display: block; box-sizing: border-box; width: 100%; margin-top: 14px; padding: 10px; border: 0; border-radius: 4px; background: #1f6fb2; color: white; text-align: center; cursor: pointer; font-size: 14px; }
     .secondary { background: #e7edf2; color: #17212b; }
-    .drawing { height: 210px; display: grid; place-items: center; border: 1px dashed #8793a0; background: #f8fafb; }
+    .drawing { height: 190px; display: grid; place-items: center; border: 1px dashed #8793a0; background: #f8fafb; }
     .shape { position: relative; width: 170px; height: 110px; border: 3px solid #365b78; background: #dbeaf5; }
     .shape::before { content: "A1"; position: absolute; left: 8px; top: 8px; }
-    .shape::after { content: "xₛ"; position: absolute; right: -38px; bottom: -24px; color: #a11d33; font-weight: bold; }
+    .loch { position: absolute; right: 18px; bottom: 14px; width: 46px; height: 46px; border: 3px dashed #a11d33; border-radius: 50%; background: white; }
+    .s { position: absolute; left: 70px; top: 48px; color: #a11d33; font-weight: bold; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; }
     th, td { border: 1px solid #cfd6dc; padding: 7px; text-align: left; }
     .result { margin-top: 14px; padding: 12px; background: #edf5fb; border-left: 5px solid #1f6fb2; }
+    .falsch { background: #fbeef0; border-left-color: #a11d33; }
+    .karten { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+    .karte { display: block; padding: 18px; border: 2px solid #b8c2cc; border-radius: 8px; cursor: pointer; }
+    .karte:hover { border-color: #1f6fb2; background: #edf5fb; }
+    .karte strong { display: block; margin-bottom: 6px; font-size: 17px; }
+    .zurueck { color: #1f6fb2; cursor: pointer; text-decoration: underline; font-size: 14px; }
+    details.erklaerung { margin: 10px 0 16px; padding: 10px 12px; border: 1px solid #cfd6dc; border-radius: 5px; background: #f8fafb; }
+    details.erklaerung summary { cursor: pointer; font-weight: bold; }
+    .quelle { color: #576575; font-size: 13px; }
+    .hinweis { color: #576575; }
+    /* Umschalten der Ansichten ohne JavaScript */
+    .modus { display: none; }
+    .eigen, .uebung { display: none; }
+    #m-eigen:checked ~ * .eigen, #m-uebung:checked ~ * .uebung { display: block; }
+    #m-eigen:checked ~ * .auswahl, #m-uebung:checked ~ * .auswahl { display: none; }
     footer { padding: 12px 24px 24px; color: #576575; }
     @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
   </style>
@@ -34,49 +49,109 @@
 <body>
   <header>
     <strong>TM Rechen- und Lerntool</strong>
-    <nav><a href="#">Themen</a><a href="#">Hilfe</a></nav>
+    <nav><a href="#">Themenübersicht</a><a href="#">Startseite</a></nav>
   </header>
   <main>
+    <input class="modus" type="radio" name="modus" id="m-auswahl" checked>
+    <input class="modus" type="radio" name="modus" id="m-eigen">
+    <input class="modus" type="radio" name="modus" id="m-uebung">
+
     <aside>
       <h2>Themen</h2>
-      <div class="topic">1 - Kraftesystem</div>
+      <div class="topic">1 - Kräftesystem</div>
       <div class="topic">2 - Auflagerreaktionen</div>
       <div class="topic active">6 - Schwerpunkt</div>
       <div class="topic">Zur Themenübersicht</div>
     </aside>
+
     <section>
       <h1>Schwerpunkt zusammengesetzter Flächen</h1>
-      <h2>Eingabe</h2>
-      <label>Teilfläche 1
-        <select><option>Rechteck</option></select>
-      </label>
-      <label>Breite b [cm]<input value="12,0"></label>
-      <label>Höhe h [cm]<input value="8,0"></label>
-      <label>x-Lage [cm]<input value="6,0"></label>
-      <label>y-Lage [cm]<input value="4,0"></label>
-      <button>Teilfläche hinzufügen</button>
-      <button class="secondary">Aussparung hinzufügen</button>
-      <h3>Teilflächentabelle</h3>
-      <table>
-        <thead><tr><th>Nr.</th><th>Form</th><th>A [cm²]</th><th>x [cm]</th><th>y [cm]</th></tr></thead>
-        <tbody><tr><td>1</td><td>Rechteck</td><td>96</td><td>6</td><td>4</td></tr></tbody>
-      </table>
-      <button>Schwerpunkt berechnen</button>
+      <details class="erklaerung">
+        <summary>Erklärung und Formeln</summary>
+        <p>Der Schwerpunkt einer zusammengesetzten Fläche ergibt sich aus den Teilflächen und
+        ihren Einzelschwerpunkten: xₛ = Σ xₛᵢ · Aᵢ / Σ Aᵢ, yₛ = Σ yₛᵢ · Aᵢ / Σ Aᵢ.
+        Aussparungen gehen mit negativer Fläche ein.</p>
+        <p class="quelle">Quelle: Vorlesungsunterlagen TM1, Kapitel 4 „Der Schwerpunkt“</p>
+      </details>
+
+      <div class="auswahl">
+        <h2>Was möchtest du tun?</h2>
+        <div class="karten">
+          <label class="karte" for="m-eigen"><strong>Aufgabe selbst eingeben</strong>Eigene Fläche eingeben, z. B. aus einem Übungsblatt, und berechnen lassen.</label>
+          <label class="karte" for="m-uebung"><strong>Übungsaufgabe stellen lassen</strong>Das Tool stellt eine Aufgabe mit zufälligen Werten, du rechnest selbst.</label>
+        </div>
+      </div>
+
+      <div class="eigen">
+        <label class="zurueck" for="m-auswahl">← zur Auswahl</label>
+        <h2>Eigene Aufgabe</h2>
+        <label class="feld">Teilfläche 1
+          <select><option>Rechteck</option><option>Dreieck</option><option>Kreis</option></select>
+        </label>
+        <label class="feld">Art
+          <select><option>positive Fläche</option><option>Aussparung</option></select>
+        </label>
+        <label class="feld">Breite b [cm]<input type="text" value="12,0"></label>
+        <label class="feld">Höhe h [cm]<input type="text" value="8,0"></label>
+        <label class="feld">x-Lage [cm]<input type="text" value="0"></label>
+        <label class="feld">y-Lage [cm]<input type="text" value="0"></label>
+        <span class="button secondary">Teilfläche hinzufügen</span>
+        <h3>Teilflächentabelle</h3>
+        <table>
+          <thead><tr><th>Nr.</th><th>Form</th><th>A [cm²]</th><th>x [cm]</th><th>y [cm]</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Rechteck</td><td>96,0</td><td>6,0</td><td>4,0</td></tr>
+            <tr><td>2</td><td>Kreis (Aussparung)</td><td>−12,6</td><td>9,0</td><td>3,0</td></tr>
+          </tbody>
+        </table>
+        <span class="button">Berechnen</span>
+      </div>
+
+      <div class="uebung">
+        <label class="zurueck" for="m-auswahl">← zur Auswahl</label>
+        <h2>Übungsaufgabe</h2>
+        <p>Ein Rechteck 10 cm × 6 cm hat eine kreisförmige Aussparung mit r = 1,5 cm, Mittelpunkt
+        bei x = 7 cm, y = 3 cm. Berechne die Schwerpunktkoordinaten.</p>
+        <label class="feld">xₛ [cm]<input type="text" value="4,6"></label>
+        <label class="feld">yₛ [cm]<input type="text" value="3,0"></label>
+        <span class="button">Ergebnis prüfen</span>
+        <span class="button secondary">Neue Übungsaufgabe</span>
+      </div>
     </section>
+
     <aside>
-      <h2>Ergebnis</h2>
-      <div class="drawing"><div class="shape"></div></div>
-      <div class="result"><strong>xₛ = 6,0 cm</strong><br><strong>yₛ = 4,0 cm</strong></div>
-      <h3>Rechenweg</h3>
-      <ol>
-        <li>A = Summe der Teilflächen</li>
-        <li>xₛ = Σ xₛᵢ · Aᵢ / Σ Aᵢ</li>
-        <li>Einsetzen und Ergebnis runden</li>
-      </ol>
-      <button class="secondary">Lösungsweg anzeigen</button>
-      <button class="secondary">Übungsaufgabe</button>
+      <div class="auswahl">
+        <h2>Ergebnis</h2>
+        <p class="hinweis">Wähle links, ob du eine eigene Aufgabe eingeben oder eine Übungsaufgabe lösen möchtest.</p>
+      </div>
+
+      <div class="eigen">
+        <h2>Ergebnis</h2>
+        <div class="drawing"><div class="shape"><div class="loch"></div><span class="s">✚ S</span></div></div>
+        <div class="result"><strong>A = 83,4 cm²</strong><br><strong>xₛ = 5,55 cm</strong><br><strong>yₛ = 4,15 cm</strong></div>
+        <h3>Rechenweg</h3>
+        <ol>
+          <li>A = Σ Aᵢ = 96,0 − 12,6 = 83,4 cm²</li>
+          <li>xₛ = Σ xₛᵢ · Aᵢ / Σ Aᵢ = …</li>
+          <li>yₛ = Σ yₛᵢ · Aᵢ / Σ Aᵢ = …</li>
+        </ol>
+      </div>
+
+      <div class="uebung">
+        <h2>Aufgabe</h2>
+        <div class="drawing"><div class="shape"><div class="loch"></div></div></div>
+        <div class="result falsch"><strong>Leider falsch.</strong> xₛ stimmt nicht, yₛ ist richtig.</div>
+        <details class="erklaerung">
+          <summary>Lösungsweg anzeigen</summary>
+          <ol>
+            <li>A₁ = 60,0 cm², A₂ = −7,07 cm²</li>
+            <li>xₛ = (5 · 60,0 − 7 · 7,07) / 52,93 = 4,73 cm</li>
+            <li>yₛ = 3,0 cm (symmetrisch)</li>
+          </ol>
+        </details>
+      </div>
     </aside>
   </main>
-  <footer>Variante A - Arbeitsflächenansicht mit Eingabe, Tabelle und Ergebnis nebeneinander.</footer>
+  <footer>Variante A - Arbeitsflächenansicht: Auswahl, Eingabe bzw. Übungsaufgabe und Ergebnis auf einer Seite nebeneinander. Die Karten und „zur Auswahl“ sind klickbar.</footer>
 </body>
 </html>

@@ -1,53 +1,57 @@
-# Entwurfsentscheidung - Wireframes
+# 3 Entwurf
 
 ## Varianten
 
-### Variante A: Arbeitsflächenansicht
+Beide Varianten liegen als klickbare Wireframes im Ordner `docs/entwurf/`, mit einer
+Übersicht in `index.html`. Sie zeigen die Seite des Hauptthemas mit Navigation, Eingabe,
+Grafik und Ergebnis.
 
-Alle relevanten Bereiche werden auf einer Seite gezeigt: Themennavigation, Eingabe,
-Teilflächentabelle, Systemgrafik und Ergebnis.
+### Variante A: Arbeitsflächenansicht (`variante-a.html`)
 
-### Variante B: Geführter Ablauf
+Alles steht auf einer Seite in drei Spalten:
 
-Die Aufgabe wird in vier Schritte gegliedert: System wählen, Teilflächen eingeben,
-Eingaben prüfen und Ergebnis verstehen. Die Vorschau bleibt sichtbar.
+- links die Themennavigation,
+- in der Mitte zuerst die Auswahl „Aufgabe selbst eingeben“ oder „Übungsaufgabe stellen
+  lassen“, danach die Eingabe mit Teilflächentabelle bzw. der Aufgabentext mit
+  Ergebnisfeldern,
+- rechts Grafik, Ergebnis und Rechenweg bzw. Rückmeldung und Lösungsweg.
 
-## Ziele und Bewertungskriterien
+Die Erklärung mit Quelle lässt sich oben in der Mitte aufklappen.
 
-Die Bewertung orientiert sich an den Konzeptzielen des Hauptthemas.
+### Variante B: Geführter Ablauf (`variante-b.html`)
 
-| Ziel | Kennwert | A: Arbeitsflächenansicht | B: Geführter Ablauf |
-|---|---|---|---|
-| Schnelle erste Lösung | Unter 5 Minuten ohne fremde Hilfe | ++ | + |
-| Verständliche Eingabe | Alle Eingabegruppen ohne Erklärung auffindbar | + | ++ |
-| Fehler vermeiden | Eingabeprüfung vor Berechnung sichtbar | + | ++ |
-| Überblick über Berechnung | Tabelle und Rechenweg unmittelbar sichtbar | ++ | + |
-| Auffindbarkeit | Themenwechsel und Zurück-Funktion in maximal 1 Klick | ++ | ++ |
-| Geeignet für Übungsmodus | Ergebnis, Rückmeldung und Lösung getrennt | ++ | + |
+Die Bearbeitung ist in vier Schritte gegliedert: auswählen, Aufgabe, prüfen, Ergebnis und
+Lösungsweg. Eine Schrittleiste zeigt, wo die Person steht. Im ersten Schritt wählt sie über
+zwei große Karten zwischen eigener Aufgabe und Übungsaufgabe. Neben der Eingabe bleibt eine
+Vorschau sichtbar, darunter steht eine Eingabehilfe. Die Erklärung mit Quelle lässt sich
+über der Schrittansicht aufklappen.
 
-Bewertungsskala: `++` sehr gut, `+` gut.
+## Bewertung gegen die Ziele
 
-## Bewertung
+Bewertet wird, wie gut jede Variante die Ziele aus dem Konzept (`docs/01-konzept.md`)
+voraussichtlich erreicht. Skala: `++` sehr gut, `+` gut, `o` neutral.
 
-Variante A bietet den schnellsten Überblick und unterstützt das Lernen besonders gut,
-weil Eingabe, Tabelle, Grafik und Rechenweg nebeneinander sichtbar sind. Der Nachteil
-ist eine dichtere Oberfläche; bei kleinen Bildschirmen oder neuen Nutzern kann die
-Anzahl der Elemente überwältigend wirken.
-
-Variante B erklärt den Ablauf klarer und reduziert Fehler, da jede Teilfläche in einem
-geführtem Schritt eingegeben wird. Dafür benötigt der Nutzer zusätzliche Schritte und
-die Tabelle sowie der vollständige Rechenweg sind nicht sofort vollständig sichtbar.
+| Ziel | Kennwert (Kurzform) | A: Arbeitsfläche | B: Geführt | Begründung |
+|---|---|---|---|---|
+| Z1 Schnell zur ersten Übung | erste Übung unter 5 min | ++ | + | A: Übungsaufgabe mit einem Klick erreichbar. B: Der Weg führt erst durch die Schritte. |
+| Z2 Fläche richtig eingeben | 3 von 3 ohne Hilfe richtig | + | ++ | B: Eingabehilfe und Prüfschritt vor der Berechnung. A: alle Felder auf einmal, dadurch dichter. |
+| Z3 Rechenweg verstehen | 2 von 2 Fragen richtig | ++ | + | A: Eingabe, Tabelle und Rechenweg sind gleichzeitig sichtbar, der Zusammenhang ist direkt erkennbar. B: Der Rechenweg kommt erst im letzten Schritt. |
+| Gleiche Bedienung aller Themen | Aufbau auf Themen 1 und 2 übertragbar | ++ | o | A passt auch für Themen mit wenigen Eingaben. Bei B wären die vier Schritte für Thema 1 und 2 künstlich. |
+| Themenwechsel | Übersicht und Zurück mit 1 Klick | ++ | ++ | Beide haben eine feste Navigation oben. |
 
 ## Entscheidung
 
-Gewählt wird **Variante A - Arbeitsflächenansicht**.
+Gewählt wird **Variante A: Arbeitsflächenansicht**.
 
-Begründung: Variante A erreicht das wichtigste Ziel, eine erste Übungsaufgabe unter
-Zeitlimit verständlich lösen zu können, am besten. Sie erfüllt außerdem den geforderten
-Direktvergleich von Eingabe, Teilflächentabelle, Grafik und Ergebnis. Variante B liefert
-für spätere Umsetzungselemente gute Ideen für Eingabehilfen und wird teilweise übernommen:
+Begründung: A schneidet bei zwei von drei Zielen besser ab (Z1, Z3) und lässt sich
+unverändert auf alle drei Themen übertragen. Das verlangt die Aufgabenstellung: Die Seiten
+aller Themen sind gleich aufgebaut.
 
-- klare Beschriftung der Eingabefelder,
-- sichtbarer Bearbeitungsschritt,
-- verständliche Fehlermeldungsbereiche,
-- Konsistenz bei Themennavigation und Zurück-Funktion.
+Die Schwäche von A liegt bei Z2, weil die Eingabe dicht ist. Deshalb übernehmen wir aus B:
+
+- jedes Feld klar beschriftet, mit Einheit,
+- eine kurze Eingabehilfe zum Koordinatenursprung,
+- Fehlermeldungen, die das betroffene Feld nennen,
+- Aussparungen in der Grafik gestrichelt dargestellt.
+
+Ob Z2 damit erreicht wird, prüft der Usability-Test (Schritt 7).

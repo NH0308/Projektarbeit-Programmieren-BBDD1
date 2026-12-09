@@ -3,9 +3,9 @@
 Die Dokumentation wird nach den acht in der Aufgabenstellung vorgegebenen Schritten
 erstellt:
 
-1. Konzept
-2. Ablauf
-3. Entwurf
+1. Konzept – [`01-konzept.md`](01-konzept.md)
+2. Ablauf – [`02-ablauf.md`](02-ablauf.md)
+3. Entwurf – [`entwurf/bewertung.md`](entwurf/bewertung.md)
 4. Aufbau
 5. Umsetzung
 6. Validierung

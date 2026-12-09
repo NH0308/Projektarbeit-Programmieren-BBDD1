@@ -13,23 +13,35 @@
     main { padding: 16px 24px 32px; }
     .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
     .step { padding: 10px; text-align: center; border: 1px solid #bdc7d0; border-radius: 20px; background: white; }
-    .current { background: #17212b; color: white; }
+    #b-auswahl:checked ~ .steps .s1, #b-eigen:checked ~ .steps .s2, #b-uebung:checked ~ .steps .s2 { background: #17212b; color: white; }
     .workspace { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
     section { background: white; border: 1px solid #bdc7d0; border-radius: 8px; padding: 22px; }
     h1, h2 { margin-top: 0; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    label { display: block; font-weight: bold; }
-    input, select { box-sizing: border-box; width: 100%; margin-top: 5px; padding: 9px; border: 1px solid #8d99a5; border-radius: 4px; }
-    .drawing { height: 260px; display: grid; place-items: center; border: 1px dashed #8793a0; background: #fafbfc; }
+    label.feld { display: block; font-weight: bold; }
+    input[type=text], select { box-sizing: border-box; width: 100%; margin-top: 5px; padding: 9px; border: 1px solid #8d99a5; border-radius: 4px; }
+    .drawing { height: 240px; display: grid; place-items: center; border: 1px dashed #8793a0; background: #fafbfc; }
     .outline { position: relative; width: 230px; height: 150px; border: 3px solid #365b78; }
     .outline::before { content: "Rechteck 1"; position: absolute; left: 10px; top: 10px; }
-    .outline::after { content: "Kreis-Aussparung"; position: absolute; width: 74px; height: 74px; border: 3px dashed #a11d33; border-radius: 50%; right: 18px; bottom: 14px; display: grid; place-items: center; text-align: center; }
+    .outline::after { content: "Kreis-Aussparung"; position: absolute; width: 74px; height: 74px; border: 3px dashed #a11d33; border-radius: 50%; right: 18px; bottom: 14px; display: grid; place-items: center; text-align: center; font-size: 12px; }
     .actions { display: flex; gap: 10px; margin-top: 16px; }
-    button { flex: 1; padding: 11px; border: 1px solid #1f6fb2; border-radius: 4px; background: white; color: #1f6fb2; }
+    .button { flex: 1; padding: 11px; border: 1px solid #1f6fb2; border-radius: 4px; background: white; color: #1f6fb2; text-align: center; cursor: pointer; font-size: 14px; }
     .primary { background: #1f6fb2; color: white; }
     .hint { margin-top: 16px; padding: 12px; background: #eef3f7; border-radius: 5px; }
+    .karten { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .karte { display: block; padding: 28px 22px; background: white; border: 2px solid #bdc7d0; border-radius: 8px; cursor: pointer; }
+    .karte:hover { border-color: #1f6fb2; background: #edf5fb; }
+    .karte strong { display: block; margin-bottom: 8px; font-size: 19px; }
+    details.erklaerung { margin: 0 0 16px; padding: 10px 12px; border: 1px solid #bdc7d0; border-radius: 5px; background: white; }
+    details.erklaerung summary { cursor: pointer; font-weight: bold; }
+    .quelle { color: #576575; font-size: 13px; }
+    /* Umschalten der Ansichten ohne JavaScript */
+    .modus { display: none; }
+    .eigen, .uebung { display: none; }
+    #b-eigen:checked ~ .eigen, #b-uebung:checked ~ .uebung { display: grid; }
+    #b-eigen:checked ~ .auswahl, #b-uebung:checked ~ .auswahl { display: none; }
     footer { padding: 12px 24px 24px; color: #576575; }
-    @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } .workspace { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } .workspace, .karten { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -38,33 +50,50 @@
     <nav><a href="#">Themenübersicht</a><a href="#">Zurück</a></nav>
   </header>
   <main>
+    <input class="modus" type="radio" name="modus" id="b-auswahl" checked>
+    <input class="modus" type="radio" name="modus" id="b-eigen">
+    <input class="modus" type="radio" name="modus" id="b-uebung">
+
     <div class="steps" aria-label="Bearbeitungsschritte">
-      <div class="step current">1. System wählen</div>
-      <div class="step">2. Teilflächen eingeben</div>
-      <div class="step">3. Prüfen</div>
-      <div class="step">4. Ergebnis lernen</div>
+      <div class="step s1">1. Auswählen</div>
+      <div class="step s2">2. Aufgabe</div>
+      <div class="step s3">3. Prüfen</div>
+      <div class="step s4">4. Ergebnis und Lösungsweg</div>
     </div>
     <h1>Schwerpunkt zusammengesetzter Flächen</h1>
-    <div class="workspace">
+    <details class="erklaerung">
+      <summary>Erklärung und Formeln</summary>
+      <p>Der Schwerpunkt einer zusammengesetzten Fläche ergibt sich aus den Teilflächen und ihren
+      Einzelschwerpunkten: xₛ = Σ xₛᵢ · Aᵢ / Σ Aᵢ, yₛ = Σ yₛᵢ · Aᵢ / Σ Aᵢ. Aussparungen gehen
+      mit negativer Fläche ein.</p>
+      <p class="quelle">Quelle: Vorlesungsunterlagen TM1, Kapitel 4 „Der Schwerpunkt“</p>
+    </details>
+
+    <div class="karten auswahl">
+      <label class="karte" for="b-eigen"><strong>Aufgabe selbst eingeben</strong>Eigene Fläche eingeben, z. B. aus einem Übungsblatt. Das Tool führt dich Schritt für Schritt zum Ergebnis.</label>
+      <label class="karte" for="b-uebung"><strong>Übungsaufgabe stellen lassen</strong>Das Tool stellt eine Aufgabe mit zufälligen Werten. Du rechnest selbst und lässt dein Ergebnis prüfen.</label>
+    </div>
+
+    <div class="workspace eigen">
       <section>
         <h2>Teilfläche 1</h2>
         <div class="form-grid">
-          <label>Form
+          <label class="feld">Form
             <select><option>Rechteck</option><option>Dreieck</option><option>Kreis</option></select>
           </label>
-          <label>Art
+          <label class="feld">Art
             <select><option>Positive Fläche</option><option>Aussparung</option></select>
           </label>
-          <label>Breite b [cm]<input value="12,0"></label>
-          <label>Höhe h [cm]<input value="8,0"></label>
-          <label>x-Lage [cm]<input value="6,0"></label>
-          <label>y-Lage [cm]<input value="4,0"></label>
+          <label class="feld">Breite b [cm]<input type="text" value="12,0"></label>
+          <label class="feld">Höhe h [cm]<input type="text" value="8,0"></label>
+          <label class="feld">x-Lage [cm]<input type="text" value="0"></label>
+          <label class="feld">y-Lage [cm]<input type="text" value="0"></label>
         </div>
-        <div class="hint"><strong>Eingabehilfe:</strong> Die y-Lage wird vom gewählten Ursprung aus gemessen.</div>
+        <div class="hint"><strong>Eingabehilfe:</strong> Die Lage wird vom gewählten Ursprung aus gemessen.</div>
         <div class="actions">
-          <button>Teilfläche löschen</button>
-          <button>Weitere Teilfläche</button>
-          <button class="primary">Weiter zu Prüfung</button>
+          <label class="button" for="b-auswahl">Zurück zur Auswahl</label>
+          <span class="button">Weitere Teilfläche</span>
+          <span class="button primary">Weiter zu Prüfung</span>
         </div>
       </section>
       <section>
@@ -74,7 +103,30 @@
         <strong>Status:</strong> Eingaben vollständig
       </section>
     </div>
+
+    <div class="workspace uebung">
+      <section>
+        <h2>Übungsaufgabe</h2>
+        <p>Ein Rechteck 10 cm × 6 cm hat eine kreisförmige Aussparung mit r = 1,5 cm, Mittelpunkt
+        bei x = 7 cm, y = 3 cm. Berechne die Schwerpunktkoordinaten.</p>
+        <div class="form-grid">
+          <label class="feld">xₛ [cm]<input type="text"></label>
+          <label class="feld">yₛ [cm]<input type="text"></label>
+        </div>
+        <div class="hint"><strong>Tipp:</strong> Zerlege die Fläche in Teilflächen. Die Aussparung zählt negativ.</div>
+        <div class="actions">
+          <label class="button" for="b-auswahl">Zurück zur Auswahl</label>
+          <span class="button">Neue Übungsaufgabe</span>
+          <span class="button primary">Weiter zu Prüfung</span>
+        </div>
+      </section>
+      <section>
+        <h2>Skizze der Aufgabe</h2>
+        <div class="drawing"><div class="outline"></div></div>
+        <p>In Schritt 3 wird dein Ergebnis mit einer Toleranz geprüft, in Schritt 4 kannst du den Lösungsweg ansehen.</p>
+      </section>
+    </div>
   </main>
-  <footer>Variante B - geführter Mehrschritt-Ablauf mit Eingabehilfe und Systemvorschau.</footer>
+  <footer>Variante B - geführter Ablauf in vier Schritten mit Eingabehilfe und Vorschau. Die Karten und „Zurück zur Auswahl“ sind klickbar.</footer>
 </body>
 </html>
